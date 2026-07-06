@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Anniversary 1 Year ❤️</title>
+    <!-- นำเข้า Tailwind CSS สำหรับจัดแต่งหน้าตาเว็บให้โมเดิร์น สวยงาม พาสเทล -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- นำเข้าฟอนต์ลายมือภาษาไทยน่ารักๆ จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Mali', cursive;
+            background-color: #ffeef2;
+            overflow-x: hidden;
+        }
+        /* เอฟเฟกต์หมูและหัวใจลอยเบื้องหลัง */
+        .bg-floating {
+            position: fixed;
+            bottom: -50px;
+            font-size: 24px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 10;
+            animation: floatBackgroundUp 9s linear infinite;
+        }
+        @keyframes floatBackgroundUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* เอฟเฟกต์หัวใจระเบิดเวลากดปุ่มส่งความรัก */
+        .click-heart {
+            position: absolute;
+            font-size: 28px;
+            pointer-events: none;
+            user-select: none;
+            z-index: 50;
+            animation: burstHeart 1s ease-out forwards;
+        }
+        @keyframes burstHeart {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+        /* สไตล์เกมเปิดแผ่นป้าย */
+        .card {
+            perspective: 1000px;
+            height: 70px;
+            cursor: pointer;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+        }
+        .card-front {
+            background-color: #fbcfe8;
+            border: 2px solid #f472b6;
+        }
+        .card-back {
+            background-color: #fff;
+            border: 2px solid #f472b6;
+            transform: rotateY(180deg);
+        }
+        /* วิดีโอเพลง YouTube แบบซ่อน */
+        #youtube-player {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+
+    <!-- ตู้คอนเทนเนอร์สำหรับเอฟเฟกต์ลอยละล่อง -->
+    <div id="floating-container"></div>
+
+    <!-- 1. หน้าล็อกอิน (Login Screen) -->
+    <div id="login-screen" class="w-full max-w-md bg-white rounded-3xl p-8 shadow-xl border-4 border-pink-200 text-center z-20 transition-all duration-500">
+        <div class="text-6xl mb-4">🐷❤️🐷</div>
+        <h2 class="text-2xl font-bold text-pink-600 mb-2">ยู้ฮูวว มายเกิลเฟรน อิอิ</h2>
+        <p class="text-gray-500 mb-6 text-sm">กรุณาใส่รหัสผ่านให้ถูกต้อง! 6 หลัก</p>
+        
+        <!-- ช่องรับรหัส -->
+        <div class="flex justify-center gap-2 mb-6">
+            <input type="password" id="pin-input" maxlength="6" readonly
+                   class="w-48 text-center text-3xl tracking-[0.5em] font-bold py-3 border-2 border-pink-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-pink-400 text-pink-600 bg-pink-50"
+                   placeholder="******">
+        </div>
+
+        <!-- แป้นพิมพ์ตัวเลข -->
+        <div class="grid grid-cols-3 gap-3 max-w-[240px] mx-auto mb-6">
+            <button onclick="pressKey('1')" class="bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-3 rounded-full text-xl transition-all active:scale-95">1</button>
+            <button onclick="pressKey('2')" class="bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-3 rounded-full text-xl transition-all active:scale-95">2</button>
+            <button onclick="pressKey('3')" class="bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-3 rounded-full text-xl transition-all active:scale-95">3</button>
+            <button onclick="pressKey('4')" class="bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-3 rounded-full text-xl transition-all active:scale-95">4</button>
+            <button onclick="pressKey('5')" class="bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-3 rounded-full text-xl transition-all active:scale-95">5</button>
+            <button onclick="pressKey('6')" class="bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-3 rounded-full text-xl transition-all active:scale-95">6</button>
+            <button onclick="pressKey('7')" class="bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-3 rounded-full text-xl transition-all active:scale-95">7</button>
+            <button onclick="pressKey('8')" class="bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-3 rounded-full text-xl transition-all active:scale-95">8</button>
+            <button onclick="pressKey('9')" class="bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-3 rounded-full text-xl transition-all active:scale-95">9</button>
+            <button onclick="clearPin()" class="bg-red-100 hover:bg-red-200 text-red-500 font-bold py-3 rounded-full text-sm transition-all active:scale-95">ลบ</button>
+            <button onclick="pressKey('0')" class="bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold py-3 rounded-full text-xl transition-all active:scale-95">0</button>
+            <button onclick="checkPin()" class="bg-green-100 hover:bg-green-200 text-green-600 font-bold py-3 rounded-full text-sm transition-all active:scale-95">ตกลง</button>
+        </div>
+
+        <p id="error-msg" class="text-red-500 font-medium h-6"></p>
+    </div>
+
+    <!-- หน้าจอเอฟเฟกต์ ติ๊กถูกสีเขียว เด้งขึ้นมาเมื่อรหัสผ่านถูกต้อง -->
+    <div id="success-screen" class="hidden fixed inset-0 bg-pink-50 flex flex-col items-center justify-center z-50 text-center animate-pulse">
+        <div class="w-24 h-24 bg-green-100 text-green-500 rounded-full flex items-center justify-center text-6xl shadow-lg border-4 border-green-300 animate-bounce mb-6">
+            ✓
+        </div>
+        <h1 class="text-3xl font-bold text-pink-600">รหัสผ่านถูกต้องแล้วค้าบอ้วน!</h1>
+        <p class="text-gray-500 mt-2">พร้อมหรือยังขิมคุคุคุคุ...</p>
+    </div>
+
+
+    <!-- 2. หน้าหลักหลังล็อกอินผ่านแล้ว (Main Screen) -->
+    <div id="main-screen" class="hidden w-full max-w-2xl flex flex-col gap-6 py-6 px-1 z-20">
+        
+        <!-- ส่วนหัวข้อต้อนรับ -->
+        <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-pink-100 text-center relative overflow-hidden">
+            <span class="absolute top-2 left-2 text-2xl">🐷</span>
+            <span class="absolute top-2 right-2 text-2xl">🐷</span>
+            <h1 class="text-3xl font-bold text-pink-600 mb-1">Happy 1st Anniversary!</h1>
+            <p class="text-pink-400 text-sm md:text-base">สุขสันต์วันครบรอบ 1 ปีนะคนเก่งของเค้า รอเค้านานเลย ขอโทษน้าอ้วนน 🥹</p>
+        </div>
+
+        <!-- ตัวนับเวลาเริ่มรักกัน (Timer) -->
+        <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-pink-100 text-center">
+            <h2 class="text-pink-500 text-lg font-bold mb-4">🌻 รู้หมือไร่ว่าที่เราอยู่ด้วยกันมาเนี่ย ผ่านไปกี่คืนวันแล้ว 🌻</h2>
+            <div class="grid grid-cols-4 gap-2">
+                <div class="bg-pink-50 p-3 rounded-2xl border border-pink-100">
+                    <div id="days" class="text-2xl md:text-3xl font-bold text-pink-600">0</div>
+                    <div class="text-xs text-pink-400">วัน</div>
+                </div>
+                <div class="bg-pink-50 p-3 rounded-2xl border border-pink-100">
+                    <div id="hours" class="text-2xl md:text-3xl font-bold text-pink-600">0</div>
+                    <div class="text-xs text-pink-400">ชั่วโมง</div>
+                </div>
+                <div class="bg-pink-50 p-3 rounded-2xl border border-pink-100">
+                    <div id="minutes" class="text-2xl md:text-3xl font-bold text-pink-600">0</div>
+                    <div class="text-xs text-pink-400">นาที</div>
+                </div>
+                <div class="bg-pink-50 p-3 rounded-2xl border border-pink-100">
+                    <div id="seconds" class="text-2xl md:text-3xl font-bold text-pink-600">0</div>
+                    <div class="text-xs text-pink-400">วินาที</div>
+                </div>
+            </div>
+            <p class="text-xs text-gray-400 mt-3 italic">เริ่มนับตั้งแต่วันที่ 6 ก.ค. 2568 เวลา 21:02 น.</p>
+        </div>
+
+        <!-- เครื่องเล่นเพลงโปรด (Music Player) -->
+        <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-pink-100 flex items-center gap-4">
+            <div class="relative w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center text-4xl overflow-hidden shadow-inner">
+                <div id="music-disk" class="text-3xl transition-transform duration-1000">🎶</div>
+            </div>
+            <div class="flex-1">
+                <h3 class="text-pink-600 font-bold text-sm md:text-base">ใครเล่นกีตาร์จีบเค้าเพลงนี้น้าา</h3>
+                <p class="text-xs text-gray-400">จีบ - QLER (Acoustic Cover)</p>
+                <!-- แถบจำลองความคืบหน้าเพลง -->
+                <div class="w-full bg-gray-100 h-1.5 rounded-full mt-2 overflow-hidden">
+                    <div id="music-progress" class="bg-pink-400 h-full w-0 transition-all duration-1000"></div>
+                </div>
+            </div>
+            <!-- ปุ่มเล่น/หยุดเพลง -->
+            <button onclick="toggleMusic()" id="play-btn" class="w-12 h-12 bg-pink-500 hover:bg-pink-600 text-white rounded-full flex items-center justify-center text-xl transition-all active:scale-90 shadow-md">
+                ▶
+            </button>
+        </div>
+        
+        <!-- แท็กเสียง Youtube ซ่อนไว้ -->
+        <div id="youtube-player"></div>
+
+
+        <!-- WIDGET 1: เส้นทางความทรงจำ (Timeline Tabs) -->
+        <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-pink-100">
+            <h2 class="text-pink-600 font-bold text-lg mb-4 flex items-center gap-2">
+                ⏳ เธอยังจำได้รึป่าวน้าา (คลิกเลือกดูได้นะ)
+            </h2>
+            
+            <!-- แท็บเมนูเปลี่ยนเนื้อหา -->
+            <div class="flex justify-between bg-pink-50 p-1.5 rounded-2xl border border-pink-100 gap-1 mb-4 overflow-x-auto">
+                <button id="tab-btn-0" onclick="switchMemoryTab(0)" class="flex-1 py-2 text-center text-sm font-semibold rounded-xl bg-white text-pink-600 shadow-sm transition-all">
+                    ครั้งแรก
+                </button>
+                <button id="tab-btn-1" onclick="switchMemoryTab(1)" class="flex-1 py-2 text-center text-sm font-semibold rounded-xl text-gray-500 hover:text-pink-500 transition-all">
+                    ตลกฮาๆ ที่เค้าจำไม่ลืม
+                </button>
+                <button id="tab-btn-2" onclick="switchMemoryTab(2)" class="flex-1 py-2 text-center text-sm font-semibold rounded-xl text-gray-500 hover:text-pink-500 transition-all">
+                    วันนี้ครบ 1 ปี
+                </button>
+            </div>
+
+            <!-- กล่องแสดงรายละเอียดแต่ละแท็บ -->
+            <div class="bg-pink-50/50 rounded-2xl p-5 border border-pink-100/50 min-h-[140px] flex flex-col justify-center">
+                <div class="flex justify-between items-center mb-2">
+                    <span id="memory-badge" class="bg-pink-100 text-pink-600 text-xs px-3 py-1 rounded-full font-bold">จุดเริ่มต้น</span>
+                    <span id="memory-time" class="text-gray-400 text-xs">1 ปีที่แล้ว</span>
+                </div>
+                <h3 id="memory-title" class="text-lg font-bold text-gray-800 mb-2">ครั้งแรกแรกสุดแสนตื่นเต้น</h3>
+                <p id="memory-desc" class="text-gray-600 text-sm leading-relaxed">
+                    ยังจำความรู้สึกที่บอกน้ำขิงไปว่าชอบเธอ อยากจีบเธอได้อยู่เลยย เขินจัง ใจมันเต้นตุบตับๆ รอเธอลงสตอรี่ เราอยากรีพลายไม่ไหว แต่ไม่รู้ว่าคุยเรื่องอะไร เอาเรื่องกล้องไปอ้างก่อนละกันอิอิ ผ่านไปไม่กี่วันทนไม่ไหวแล้วบอกคิดถึงบอกรักสะเลย จนได้คุยกับเธอ5555
+                </p>
+            </div>
+        </div>
+
+
+        <!-- WIDGET 2: ส่งพลังความรัก (Love Sender Widget) -->
+        <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-pink-100 text-center relative overflow-hidden">
+            <span class="absolute top-2 right-2 text-red-400 animate-pulse text-lg">❤️</span>
+            <h2 class="text-pink-600 font-bold text-lg mb-1">ขิมจ๋าแก้มทำให้จิ้มเล่น เบื่อๆก็เข้ามาจิ้มได้นะ😋</h2>
+            <p class="text-xs text-gray-400 mb-5">กดปุ่มหัวใจด้านล่างเลย กดเลยจ้า กดๆๆ</p>
+            
+            <div class="relative flex justify-center my-6">
+                <!-- ปุ่มหัวใจยักษ์พร้อมเอฟเฟกต์คลิก -->
+                <button onclick="sendLovePower(event)" class="group relative w-24 h-24 bg-pink-100 rounded-full flex items-center justify-center border-4 border-pink-200 hover:border-pink-300 transition-all active:scale-90 shadow-md">
+                    <span class="text-red-500 text-5xl transition-transform group-hover:scale-110">❤️</span>
+                </button>
+            </div>
+            
+            <p class="text-gray-500 font-medium text-sm">
+                จำนวนความรักที่ส่งไป: <span id="love-count" class="text-pink-600 font-bold text-lg">0</span> ดวง
+            </p>
+        </div>
+
+
+        <!-- WIDGET 3: การ์ดข้อความนำโชคจากใจ (Love Fortune Card) -->
+        <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-pink-100 text-center">
+            <h2 class="text-pink-600 font-bold text-lg mb-1 flex items-center justify-center gap-1">
+                💌 การ์ดข้อความจากใจน้องแก้ม
+            </h2>
+            <p class="text-xs text-gray-400 mb-4">กดเพื่อเปิดอ่านข้อความซ่อนรักในวันนี้</p>
+            
+            <!-- แผ่นการ์ดสุ่มคำหวาน -->
+            <div onclick="openFortuneCard()" id="fortune-card" class="w-full max-w-sm mx-auto bg-gradient-to-r from-pink-300 to-rose-400 rounded-2xl py-12 px-6 shadow-md cursor-pointer hover:shadow-lg transition-all border-2 border-white flex flex-col items-center justify-center min-h-[160px]">
+                <div id="fortune-icon" class="text-5xl mb-3 animate-bounce">🎁</div>
+                <p id="fortune-text" class="text-white font-bold text-lg">แตะเพื่อเปิดข้อความ</p>
+            </div>
+            
+            <div class="mt-4">
+                <button onclick="resetFortuneCard()" class="text-pink-500 hover:text-pink-600 font-semibold text-xs flex items-center justify-center gap-1 mx-auto transition-colors">
+                    อยากสุ่มข้อความใหม่ 🔄
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ด่านเกมเปิดแผ่นป้ายจับคู่ (Memory Match) เพื่อปลดล็อกสมุดไดอารี่ -->
+        <div id="game-section" class="bg-white rounded-3xl p-6 shadow-md border-2 border-pink-100">
+            <div class="text-center mb-4">
+                <h2 class="text-xl font-bold text-pink-600">🐷 มินิเกมพิชิตใจ 🐷</h2>
+                <p class="text-gray-400 text-xs">จับคู่อิโมจิให้ครบทุกคู่เพื่อปลดล็อกสมุดไดอารี่กิมโกะซัง</p>
+            </div>
+            
+            <!-- กระดานเกม -->
+            <div id="game-grid" class="grid grid-cols-4 gap-3 max-w-sm mx-auto"></div>
+            <div id="game-status" class="text-center mt-4 text-pink-500 font-bold h-6"></div>
+        </div>
+
+
+        <!-- สมุดไดอารี่ (Diary Book) - จะแสดงออกมาเมื่อเคลียร์เกมปลดล็อกเสร็จ -->
+        <div id="diary-section" class="hidden bg-white rounded-3xl p-6 shadow-md border-2 border-pink-100 flex flex-col items-center">
+            <div class="text-center mb-4 w-full border-b-2 border-dashed border-pink-100 pb-3">
+                <h2 class="text-2xl font-bold text-pink-600">📖 DiaryGimko 📖</h2>
+                <p class="text-gray-400 text-xs">สมุดบันทึกความทรงจำของกิมโกะซังทั้ง 10 หน้า</p>
+            </div>
+
+            <!-- กล่องแสดงสไลด์ไดอารี่ -->
+            <div class="w-full relative min-h-[380px] bg-pink-50 rounded-2xl p-4 border border-pink-100 flex flex-col items-center justify-between">
+                
+                <div id="page-indicator" class="text-pink-500 font-bold text-sm bg-white px-3 py-1 rounded-full shadow-sm mb-3">
+                    หน้า 1 / 10
+                </div>
+
+                <div class="w-full flex-1 flex flex-col items-center justify-center">
+                    
+                    <!-- ส่วนแสดงรูปภาพ -->
+                    <div class="w-full max-w-[280px] aspect-square bg-white rounded-xl border-2 border-pink-200 overflow-hidden shadow-md mb-4 flex items-center justify-center">
+                        <img id="diary-image" src="" alt="ภาพไดอารี่" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- ข้อความใต้ภาพ -->
+                    <div class="text-center px-4">
+                        <p id="diary-text" class="text-gray-700 font-medium text-base"></p>
+                    </div>
+                </div>
+
+                <!-- ปุ่มควบคุม เลื่อนซ้ายขวา -->
+                <div class="flex justify-between w-full mt-4">
+                    <button onclick="prevPage()" class="px-4 py-2 bg-pink-400 hover:bg-pink-500 text-white rounded-xl text-sm transition-all active:scale-95 shadow">
+                        ◀ ย้อนกลับ
+                    </button>
+                    <button onclick="nextPage()" class="px-4 py-2 bg-pink-400 hover:bg-pink-500 text-white rounded-xl text-sm transition-all active:scale-95 shadow">
+                        ถัดไป ▶
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- หน้าสุดท้ายของความรักเมื่อเปิดไดอารี่ครบ 10 หน้าแล้วกด "ถัดไป" -->
+        <div id="final-love-screen" class="hidden fixed inset-0 bg-pink-100 flex flex-col items-center justify-center z-50 p-6 text-center">
+            <div class="text-8xl mb-6 animate-bounce">🐷❤️🐷</div>
+            <h1 id="final-message" class="text-3xl md:text-5xl font-bold text-pink-600 leading-normal drop-shadow">
+                “เค้ารักเธอนะ เค้าจะทำตัวให้ดี เพราะงั้นช่วยอยู่กับเค้าไปนานๆ หน่อยนะอ้วน❤️❤️ (เค้าอยากใส่รูปเยอะกว่านี้แต่ไม่ทันสะแล้ว เอาแค่นี้ไปก่อน ถ้าเค้าได้ทำอีก เค้าสัญญาว่าจะทำให้ดีกว่านี้)”
+            </h1>
+            <p class="text-pink-400 mt-6 text-lg">ขอบคุณนะสำหรับ 1 ปีที่ผ่านมา</p>
+            <button onclick="closeFinalScreen()" class="mt-8 px-6 py-2.5 bg-pink-500 hover:bg-pink-600 text-white font-bold rounded-2xl shadow-md transition-all active:scale-95">
+                กลับหน้าหลัก
+            </button>
+        </div>
+
+    </div>
+
+    <!-- สคริปต์การทำงานทั้งหมด -->
+    <script>
+        const correctPin = "060768"; // รหัสผ่านครบรอบ
+        const startDate = new Date("2025-07-06T21:02:00"); // วันที่คบกันแรกเริ่ม
+
+        // ----------------------------------------------------------------------
+        // แท็บเส้นทางความทรงจำ
+        // ----------------------------------------------------------------------
+        const memoryTabsData = [
+            {
+                badge: "จุดเริ่มต้น",
+                time: "1 ปีที่แล้ว",
+                title: "ครั้งแรกแรกสุดแสนตื่นเต้น",
+                desc: "ยังจำความรู้สึกที่บอกน้ำขิงไปว่าชอบเธอ อยากจีบเธอได้อยู่เลยย เขินจัง ใจมันเต้นตุบตับๆ รอเธอลงสตอรี่ เราอยากรีพลายไม่ไหว แต่ไม่รู้ว่าคุยเรื่องอะไร เอาเรื่องกล้องไปอ้างก่อนละกันอิอิ ผ่านไปไม่กี่วันทนไม่ไหวแล้วบอกคิดถึงบอกรักสะเลย จนได้คุยกับเธอ5555"
+            },
+            {
+                badge: "เค้าชอบที่เธอตลก",
+                time: "ระหว่างปี",
+                title: "เธอพูดผิดแต่เค้าตลกมาก",
+                desc: "เธอไปซื้อโตเกียวแต่เธอพูดผิดเป็นเอาไส่หวานใส้ถุง รึป่าวนะ จำไม่ได้แล้วแต่เค้าชอบมากเพราะเค้าขำเธอมากๆเลย"
+            },
+            {
+                badge: "1ปีแล้วน้าอ้วน",
+                time: "วันนี้",
+                title: "วันครบรอบแสนพิเศษ 1 ปี",
+                desc: "ครบรอบ 1 ปีแล้วนะ ขอบคุณที่ผ่านพ้นเรื่องราวทั้งดีและแย่มากับเค้า อยู่ข้างๆเค้าทั้งในวันที่เค้าคิดว่าเค้าไม่เหลือใคร อยู่ในทุกวันที่มีความสุข ไม่เคยทิ้งเค้าไปไหน  วันนี้เค้ามีความสุขที่ยังมีเธอและยังอยากมีเธอไปอีกเรื่อยๆ นะอ้วน"
+            }
+        ];
+
+        // ----------------------------------------------------------------------
+        // คำสุ่มการ์ดนำโชคจดหมายรัก
+        // ----------------------------------------------------------------------
+        const loveFortunePhrases = [
+            "แก้มรักขิมที่สุดในโลก! 💕",
+            "วันนี้ขิมหล่อจังมุมุ 🐷✨",
+            "ขอให้วันนี้เป็นวันที่ดีของเธอนะ เค้ารักขิม",
+            "กอดกันนะคนเก่งของเค้า ขอบคุณที่คอยอยู่ข้างๆ กันนะ",
+            "หวานไม่จำเป็นต้องลงไอจี ไม่งั้นจะอยู่ถึง 1 ปีหรา",
+            "เค้าเป็นของอ้วนคนเดียว และอ้วนก็เป็นของเค้าคนเดียวนะ",
+            "ส่งใจให้เธอตริ้ววววว~ ❤️"
+        ];
+
+        // ----------------------------------------------------------------------
+        // สมุดไดอารี่ 10 หน้า
+        // ----------------------------------------------------------------------
+        const diaryPages = [
+            {
+                image: "pic1.jpg", 
+                text: "วันที่เค้าสารภาพกับเธอ อร้าย เขินจุง🐷"
+            },
+            {
+                image: "pic2.jpg",
+                text: "แพรวแอบถ่ายได้เนียนมากจนเธอกระซิบข้างหูเค้าว่า..."
+            },
+            {
+                image: "pic3.jpg",
+                text: "เขินจังเลยน้อสตอรี่นี้ มีเค้าด้วยแหละ อิอิ"
+            },
+            {
+                image: "pic4.jpg",
+                text: "รูปนี้ก็ชอบ เธอฟุบนอนลงได้โอกาสถ่ายรูปคู่ชูสองนิ้ว"
+            },
+            {
+                image: "pic5.jpg",
+                text: "ถ่ายโฟโต้บูธครั้งแรก และยังไม่มีครั้งต่อไปเลย ไว้ไปถ่ายด้วยกันนะอ้วน"
+            },
+            {
+                image: "pic6.jpg",
+                text: "เธอมาเล่นบ้านเค้าทุกอาทิตย์เลย ขี่มอไซต์แว้นๆมาตอนสายๆ มานอนดูหนัง...🫣"
+            },
+            {
+                image: "pic7.jpg",
+                text: "นี่เรามาทำอะไรที่นี่กันนะ อ๋อไปดูหนังแล้วกลับค่ำ ถ่ายคู่ต้นสนไปหนึ่ง"
+            },
+            {
+                image: "pic8.jpg",
+                text: "ชอบรูปนี้ เธอหล่อ เค้าสวย เหมาะสมอะไรอย่างนี้"
+            },
+            {
+                image: "pic9.jpg",
+                text: "ไปค่าเฟด้วยกานน ไปนั่งระบายสีปูน ไปดูกระต่าย กับดูดเครื่องดื่มหวานๆ"
+            },
+            {
+                image: "pic10.jpg",
+                text: "ฮาไหนที่ฮาจิบัง ซูดเส้นซดน้ำจนอิ่ม อยากไปกินกับเธอตลอดไปเลย"
+            }
+        ];
+
+        // ภาพสำรองกรณีหาไฟล์ภาพไม่เจอ
+        const placeholderImg = "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500&auto=format&fit=crop";
+
+        // ตัวแปรสถานะ
+        const emojis = ["🐷", "🐷", "🌸", "🌸", "🎁", "🎁", "💖", "💖", "🍩", "🍩", "🧸", "🧸", "🏡", "🏡", "🍕", "🍕"];
+        let shuffledEmojis = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let currentDiaryPage = 0;
+        let isPlaying = false;
+        let playPercent = 0;
+        let progressInterval;
+        let loveSentCount = 0;
+
+        // ---------------------------------------------
+        // ระบบควบคุมหน้าล็อกอิน
+        // ---------------------------------------------
+        const pinInput = document.getElementById("pin-input");
+        const errorMsg = document.getElementById("error-msg");
+
+        function pressKey(num) {
+            if (pinInput.value.length < 6) {
+                pinInput.value += num;
+            }
+        }
+
+        function clearPin() {
+            pinInput.value = "";
+            errorMsg.innerText = "";
+        }
+
+        function checkPin() {
+            if (pinInput.value === correctPin) {
+                document.getElementById("success-screen").classList.remove("hidden");
+                errorMsg.innerText = "";
+                
+                setTimeout(() => {
+                    document.getElementById("success-screen").classList.add("hidden");
+                    document.getElementById("login-screen").classList.add("hidden");
+                    document.getElementById("main-screen").classList.remove("hidden");
+                    
+                    startTimer();
+                    initGame();
+                    startFloatingEffects();
+                    toggleMusic(); // 🎵 เรียกใช้งานและสั่งเพลงเล่นอัตโนมัติเมื่อเข้าหน้าหลักสำเร็จ
+                }, 2000);
+            } else {
+                errorMsg.innerText = "รหัสผ่านไม่ถูกต้อง ลองคิดดีๆ สิอ้วน 😢";
+                pinInput.value = "";
+            }
+        }
+
+        // ---------------------------------------------
+        // ระบบนับเวลาคบกันแบบเรียลไทม์
+        // ---------------------------------------------
+        function startTimer() {
+            function updateTimer() {
+                const now = new Date();
+                const difference = now - startDate;
+
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = days;
+                document.getElementById("hours").innerText = hours;
+                document.getElementById("minutes").innerText = minutes;
+                document.getElementById("seconds").innerText = seconds;
+            }
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+
+        // ---------------------------------------------
+        // ระบบเครื่องเล่นเพลง (Youtube)
+        // ---------------------------------------------
+        let youtubeIframeCreated = false;
+
+        function createYoutubePlayer() {
+            if (youtubeIframeCreated) return;
+            const container = document.getElementById("youtube-player");
+            // ปรับขนาดแอบซ่อนให้เนียน และส่งพารามิเตอร์ enablejsapi=1 พร้อมเปิดเพลงทันที autoplay=1
+            container.innerHTML = `<iframe id="yt-player" width="1" height="1" src="https://www.youtube.com/embed/pk4q4-U891E?enablejsapi=1&controls=0&rel=0&autoplay=1" frameborder="0" allow="autoplay"></iframe>`;
+            youtubeIframeCreated = true;
+        }
+
+        function toggleMusic() {
+            createYoutubePlayer();
+            const iframe = document.getElementById("yt-player");
+            const playBtn = document.getElementById("play-btn");
+            const disk = document.getElementById("music-disk");
+            const progress = document.getElementById("music-progress");
+
+            if (!iframe) return;
+
+            if (!isPlaying) {
+                // ส่งคำสั่งเปิดเพลงไปยัง Iframe YouTube
+                iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+                playBtn.innerText = "⏸";
+                isPlaying = true;
+                if (disk) disk.classList.add("animate-spin"); // สั่งแผ่นเสียงกีตาร์หมุนวน
+                
+                progressInterval = setInterval(() => {
+                    if (playPercent < 100) {
+                        playPercent += 0.5;
+                        if (progress) progress.style.width = playPercent + "%";
+                    } else {
+                        playPercent = 0;
+                    }
+                }, 1000);
+            } else {
+                // ส่งคำสั่งหยุดเพลงชั่วคราว
+                iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+                playBtn.innerText = "▶";
+                isPlaying = false;
+                if (disk) disk.classList.remove("animate-spin"); // หยุดแผ่นเสียง
+                clearInterval(progressInterval);
+            }
+        }
+
+        // ---------------------------------------------
+        // WIDGET 1: ฟังก์ชันเปลี่ยนแท็บเส้นทางความทรงจำ
+        // ---------------------------------------------
+        function switchMemoryTab(index) {
+            for (let i = 0; i < 3; i++) {
+                const btn = document.getElementById(`tab-btn-${i}`);
+                if (i === index) {
+                    btn.className = "flex-1 py-2 text-center text-sm font-semibold rounded-xl bg-white text-pink-600 shadow-sm transition-all";
+                } else {
+                    btn.className = "flex-1 py-2 text-center text-sm font-semibold rounded-xl text-gray-500 hover:text-pink-500 transition-all";
+                }
+            }
+            
+            const selectedData = memoryTabsData[index];
+            document.getElementById("memory-badge").innerText = selectedData.badge;
+            document.getElementById("memory-time").innerText = selectedData.time;
+            document.getElementById("memory-title").innerText = selectedData.title;
+            document.getElementById("memory-desc").innerText = selectedData.desc;
+        }
+
+        // ---------------------------------------------
+        // WIDGET 2: ส่งพลังความรัก
+        // ---------------------------------------------
+        function sendLovePower(event) {
+            loveSentCount++;
+            document.getElementById("love-count").innerText = loveSentCount;
+            
+            const buttonRect = event.currentTarget.getBoundingClientRect();
+            const startX = buttonRect.left + buttonRect.width / 2;
+            const startY = buttonRect.top + buttonRect.height / 2;
+            
+            const heartIcons = ["❤️", "💖", "🐷", "✨", "💝"];
+            
+            for (let i = 0; i < 8; i++) {
+                const burstHeart = document.createElement("div");
+                burstHeart.className = "click-heart";
+                burstHeart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+                
+                burstHeart.style.left = startX + "px";
+                burstHeart.style.top = startY + "px";
+                
+                const tx = (Math.random() - 0.5) * 200 + "px";
+                const ty = (Math.random() - 0.7) * 200 - 50 + "px";
+                const rot = (Math.random() - 0.5) * 360 + "deg";
+                
+                burstHeart.style.setProperty("--tx", tx);
+                burstHeart.style.setProperty("--ty", ty);
+                burstHeart.style.setProperty("--rot", rot);
+                
+                document.body.appendChild(burstHeart);
+                
+                setTimeout(() => {
+                    burstHeart.remove();
+                }, 1000);
+            }
+        }
+
+        // ---------------------------------------------
+        // WIDGET 3: ระบบเปิดการ์ดข้อความนำโชค
+        // ---------------------------------------------
+        function openFortuneCard() {
+            const card = document.getElementById("fortune-card");
+            const icon = document.getElementById("fortune-icon");
+            const text = document.getElementById("fortune-text");
+            
+            card.classList.remove("from-pink-300", "to-rose-400");
+            card.classList.add("from-white", "to-pink-100", "scale-105", "border-pink-300");
+            
+            icon.innerText = "💌";
+            icon.classList.remove("animate-bounce");
+            
+            const randomPhrase = loveFortunePhrases[Math.floor(Math.random() * loveFortunePhrases.length)];
+            text.innerText = randomPhrase;
+            text.className = "text-pink-600 font-bold text-lg";
+        }
+
+        function resetFortuneCard() {
+            const card = document.getElementById("fortune-card");
+            const icon = document.getElementById("fortune-icon");
+            const text = document.getElementById("fortune-text");
+            
+            card.className = "w-full max-w-sm mx-auto bg-gradient-to-r from-pink-300 to-rose-400 rounded-2xl py-12 px-6 shadow-md cursor-pointer hover:shadow-lg transition-all border-2 border-white flex flex-col items-center justify-center min-h-[160px]";
+            
+            icon.innerText = "🎁";
+            icon.classList.add("animate-bounce");
+            
+            text.innerText = "แตะเพื่อเปิดข้อความ";
+            text.className = "text-white font-bold text-lg";
+        }
+
+        // ---------------------------------------------
+        // มินิเกมเปิดจับคู่
+        // ---------------------------------------------
+        function shuffle(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        function initGame() {
+            shuffledEmojis = shuffle([...emojis]);
+            const grid = document.getElementById("game-grid");
+            grid.innerHTML = "";
+            matchedPairs = 0;
+            flippedCards = [];
+            document.getElementById("game-status").innerText = "";
+
+            shuffledEmojis.forEach((emoji, index) => {
+                const card = document.createElement("div");
+                card.className = "card";
+                card.dataset.index = index;
+                card.dataset.emoji = emoji;
+                card.onclick = () => flipCard(card);
+
+                card.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <span class="text-xl text-pink-500">?</span>
+                        </div>
+                        <div class="card-back">
+                            <span class="text-2xl">${emoji}</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function flipCard(card) {
+            if (flippedCards.length < 2 && !card.classList.contains("flipped") && !card.classList.contains("matched")) {
+                card.classList.add("flipped");
+                flippedCards.push(card);
+
+                if (flippedCards.length === 2) {
+                    checkMatch();
+                }
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            if (card1.dataset.emoji === card2.dataset.emoji) {
+                card1.classList.add("matched");
+                card2.classList.add("matched");
+                matchedPairs++;
+                flippedCards = [];
+
+                if (matchedPairs === emojis.length / 2) {
+                    document.getElementById("game-status").innerText = "เก่งมากเลยอ้วน! สมุดไดอารี่ถูกเปิดขึ้นแล้วค้าบ 🎉";
+                    setTimeout(() => {
+                        document.getElementById("game-section").classList.add("hidden");
+                        document.getElementById("diary-section").classList.remove("hidden");
+                        loadDiaryPage(0);
+                    }, 1500);
+                }
+            } else {
+                setTimeout(() => {
+                    card1.classList.remove("flipped");
+                    card2.classList.remove("flipped");
+                    flippedCards = [];
+                }, 1000);
+            }
+        }
+
+        // ---------------------------------------------
+        // ระบบสมุดบันทึกความทรงจำ (Diary System)
+        // ---------------------------------------------
+        function loadDiaryPage(index) {
+            currentDiaryPage = index;
+            const pageData = diaryPages[index];
+
+            document.getElementById("page-indicator").innerText = `หน้า ${index + 1} / ${diaryPages.length}`;
+            
+            const imgElement = document.getElementById("diary-image");
+            imgElement.src = pageData.image;
+            imgElement.onerror = function() {
+                this.src = placeholderImg; 
+            };
+
+            document.getElementById("diary-text").innerText = pageData.text;
+        }
+
+        function prevPage() {
+            if (currentDiaryPage > 0) {
+                loadDiaryPage(currentDiaryPage - 1);
+            }
+        }
+
+        function nextPage() {
+            if (currentDiaryPage < diaryPages.length - 1) {
+                loadDiaryPage(currentDiaryPage + 1);
+            } else {
+                document.getElementById("final-love-screen").classList.remove("hidden");
+            }
+        }
+
+        function closeFinalScreen() {
+            document.getElementById("final-love-screen").classList.add("hidden");
+        }
+
+        // ---------------------------------------------
+        // เอฟเฟกต์เบื้องหลังหัวใจและน้องหมูลอย
+        // ---------------------------------------------
+        function createBackgroundFloat() {
+            const container = document.getElementById("floating-container");
+            const element = document.createElement("div");
+            element.className = "bg-floating";
+            
+            const types = ["💖", "🐷", "❤️", "🌸"];
+            element.innerText = types[Math.floor(Math.random() * types.length)];
+            
+            element.style.left = Math.random() * 100 + "vw";
+            element.style.fontSize = Math.random() * 20 + 15 + "px";
+            
+            const duration = Math.random() * 5 + 6;
+            element.style.animationDuration = duration + "s";
+            
+            container.appendChild(element);
+            
+            setTimeout(() => {
+                element.remove();
+            }, duration * 1000);
+        }
+
+        function startFloatingEffects() {
+            setInterval(createBackgroundFloat, 1200);
+        }
+    </script>
+</body>
+</html>
